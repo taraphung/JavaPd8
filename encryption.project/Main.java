@@ -1,3 +1,5 @@
+//Level 1
+
 class Main {
   public static void main(String[] args) {
     (new Main()).init();
@@ -20,6 +22,19 @@ class Main {
     sub[10] = 'k';
     sub[11] = 'l';
     sub[12] = 'm';
+    sub[13] = 'n';
+    sub[14] = 'o';
+    sub[15] = 'p';
+    sub[16] = 'q';
+    sub[17] = 'r';
+    sub[18] = 's';
+    sub[19] = 't';
+    sub[20] = 'u';
+    sub[21] = 'v';
+    sub[22] = 'w';
+    sub[23] = 'x';
+    sub[24] = 'y';
+    sub[25] = 'z';
 
 
     char[] sub2 = new char[13];
@@ -36,6 +51,19 @@ class Main {
     sub2[10] = '\u2222';
     sub2[11] = '\u2224';
     sub2[12] = '\u0D2E';
+    sub2[13] = '\u03C0';
+    sub2[14] = '\u03B8';
+    sub2[15] = '\u01F7';
+    sub2[16] = '\u0566';
+    sub2[17] = '\u0580';
+    sub2[18] = '\u0950';
+    sub2[19] = '\u0961';
+    sub2[20] = '\u0941';
+    sub2[21] = '\u057E';
+    sub2[22] = '\u057A';
+    sub2[23] = '\u03EB';
+    sub2[24] = '\u03D1';
+    sub2[25] = '\u18A8';
 
     print(indexOf('e',sub));
     print(indexOf('\u2836',sub2));
@@ -46,8 +74,6 @@ class Main {
 
     String decodedMsg = subEncryption(encodedMsg, sub2, sub);
     Input.writeFile("Decode.txt", decodedMsg);
-    
-    
   }
 
   String subEncryption(String s, char[] sub, char[] sub2){
@@ -81,3 +107,61 @@ class Main {
   }
 
 }
+
+//Level 2
+
+class Main {
+  public static void main(String[] args) {
+    (new Main()).init();
+  }
+  void print(Object o) {
+    System.out.println(o);
+  }
+
+ void init() {
+    String file = Input.readFile("Original.txt");
+
+    String encodedMsg = encrypt(file);
+    Input.writeFile("Encode.txt", encodedMsg);
+
+    String decodedMsg = decrypt(encodedMsg);
+    Input.writeFile("Decode.txt", decodedMsg);
+  }
+
+  String encrypt(String s){
+    String bld="";
+    for(int x=0; x < s.length(); x+=2){
+      if (x + 1 < s.length()) {
+        bld += s.charAt(x + 1);
+      }
+      bld += s.charAt(x);
+    }
+  }
+
+  String finalmsg="";
+  for(int x = 0; x < bld.length(); x++){
+    finalmsg += bld.charAt(x);
+    finalmsg += 'X';
+    }
+    return finalmsg;
+
+  String decrypt(String s){
+    String bld="";
+    
+    for(int x=0; x < s.length(); x+=2){
+      bld += s.charAt(x);
+    }
+  }
+
+  String finalmsg="";
+  for(int x = 0; x < bld.length(); x+=2){
+    if (x + 1 < bld.length()) {
+      finalmsg += bld.charAt(x+1);
+      }
+      finalmsg += bld.charAt(x);
+    }
+
+    return finalmsg;
+  }
+
+
