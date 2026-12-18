@@ -1,14 +1,15 @@
 //Level 1
 
 class Main {
-  public static void main(String[] args) {
+  public static void main(String[] args){
     (new Main()).init();
   }
-  void print(Object o){ System.out.println(o);}
-  void printt(Object o){ System.out.print(o);}
-
+  void print(Object o){System.out.println(o);}
+  
   void init(){
-    char[] sub = new char[13];
+    String file=Input.readFile("Original.txt");
+ 
+    char[] sub = new char[26];
     sub[0] = 'a';
     sub[1] = 'b';
     sub[2] = 'c';
@@ -37,7 +38,7 @@ class Main {
     sub[25] = 'z';
 
 
-    char[] sub2 = new char[13];
+    char[] sub2 = new char[26];
     sub2[0] = '\u1FB2';  
     sub2[1] = '\u0253';  
     sub2[2] = '\u21BB';  
@@ -66,14 +67,27 @@ class Main {
     sub2[25] = '\u18A8';
 
     print(indexOf('e',sub));
-    print(indexOf('\u2836',sub2));
-    
-    String file = Input.readFile("Original.txt");
-    String encodedMsg = subEncryption(file,sub,sub2);
-    Input.writeFile("Encode.txt",encodedMsg);
+    print(indexOf('\u0253',sub2));
+    /*
+    String encoded1 = subEncryption(file, sub, sub2);
+    Input.writeFile("Level1Encode.txt",encoded1);
 
-    String decodedMsg = subEncryption(encodedMsg, sub2, sub);
-    Input.writeFile("Decode.txt", decodedMsg);
+    String decoded1 = subEncryption(encoded1, sub2, sub);
+    Input.writeFile("Level1Decode.txt", decoded1);
+*/
+/*
+    String encoded2 = encrypt2(file);
+    Input.writeFile("Level2Encode.txt", encoded2);
+
+    String decoded2 = decrypt2(encoded2);
+    Input.writeFile("Level2Decode.txt", decoded2);
+*/
+    String encoded3 = encrypt3(file);
+    Input.writeFile("Level3Encode.txt", encoded3);
+
+    String decoded3 = decrypt3(encoded3);
+    Input.writeFile("Level3Decode.txt", decoded3);
+
   }
 
   String subEncryption(String s, char[] sub, char[] sub2){
@@ -106,56 +120,38 @@ class Main {
     return (int)(Math.random()*range+lower);
   }
 
-}
+
+
 
 //Level 2
 
-class Main {
-  public static void main(String[] args) {
-    (new Main()).init();
-  }
-  void print(Object o) {
-    System.out.println(o);
-  }
-
- void init() {
-    String file = Input.readFile("Original.txt");
-
-    String encodedMsg = encrypt(file);
-    Input.writeFile("Encode.txt", encodedMsg);
-
-    String decodedMsg = decrypt(encodedMsg);
-    Input.writeFile("Decode.txt", decodedMsg);
-  }
-
-  String encrypt(String s){
+String encrypt2(String s){
     String bld="";
     for(int x=0; x < s.length(); x+=2){
-      if (x + 1 < s.length()) {
-        bld += s.charAt(x + 1);
+      if (x+1 < s.length()) {
+        bld += s.charAt(x+1);
       }
       bld += s.charAt(x);
     }
-  }
 
   String finalmsg="";
-  for(int x = 0; x < bld.length(); x++){
+  for(int x=0; x < bld.length(); x++){
     finalmsg += bld.charAt(x);
     finalmsg += 'X';
     }
     return finalmsg;
+  }
 
-  String decrypt(String s){
+  String decrypt2(String s){
     String bld="";
     
     for(int x=0; x < s.length(); x+=2){
       bld += s.charAt(x);
     }
-  }
 
   String finalmsg="";
-  for(int x = 0; x < bld.length(); x+=2){
-    if (x + 1 < bld.length()) {
+  for(int x=0; x < bld.length(); x+=2){
+    if (x+1 < bld.length()) {
       finalmsg += bld.charAt(x+1);
       }
       finalmsg += bld.charAt(x);
@@ -164,4 +160,53 @@ class Main {
     return finalmsg;
   }
 
+
+
+
+//Level 3
+
+  String encrypt3(String s){
+    String bld="";
+
+    for(int x=0; x<s.length(); x++){
+      int num=(int)s.charAt(x);
+      int result=num^127;    //flip 7 binary bit
+      bld+= result+",";
+    }
+    return bld;
+  }
+
+  String decrypt3(String s){
+    String bld="";
+    String number="";
+
+    for(int x=0; x<s.length(); x++){
+      if (s.charAt(x)==','){
+        int num=0;
+
+        for(int y=0; y<number.length(); y++){
+          num=num*10+(number.charAt(y)-'0');
+        }
+
+        int original=num^127;
+        bld+=(char)original;
+        number="";
+      }
+      else{
+        number+= s.charAt(x);
+      }
+    }
+
+    if(number.length()>0){
+      int num=0;
+      for(int y=0; y<number.length(); y++){
+        num=num*10+(number.charAt(y) - '0');
+      }
+      int original=num^127;
+      bld+= (char)original;
+    }
+    return bld;
+  }
+
+}
 
