@@ -170,7 +170,7 @@ String encrypt2(String s){
 
     for(int x=0; x<s.length(); x++){
       int num=(int)s.charAt(x);
-      int result=num^127;    //flip 7 binary bit
+      int result=num^255;    
       bld+= result+",";
     }
     return bld;
@@ -188,7 +188,7 @@ String encrypt2(String s){
           num=num*10+(number.charAt(y)-'0');
         }
 
-        int original=num^127;
+        int original=num^255;
         bld+=(char)original;
         number="";
       }
@@ -202,7 +202,7 @@ String encrypt2(String s){
       for(int y=0; y<number.length(); y++){
         num=num*10+(number.charAt(y) - '0');
       }
-      int original=num^127;
+      int original=num^255;
       bld+= (char)original;
     }
     return bld;
