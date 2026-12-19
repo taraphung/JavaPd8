@@ -68,26 +68,26 @@ class Main {
 
     print(indexOf('e',sub));
     print(indexOf('\u0253',sub2));
-    /*
+    
     String encoded1 = subEncryption(file, sub, sub2);
     Input.writeFile("Level1Encode.txt",encoded1);
 
     String decoded1 = subEncryption(encoded1, sub2, sub);
     Input.writeFile("Level1Decode.txt", decoded1);
-*/
+
 
     String encoded2 = encrypt2(file);
     Input.writeFile("Level2Encode.txt", encoded2);
 
     String decoded2 = decrypt2(encoded2);
     Input.writeFile("Level2Decode.txt", decoded2);
-/*
+
     String encoded3 = encrypt3(file);
     Input.writeFile("Level3Encode.txt", encoded3);
 
     String decoded3 = decrypt3(encoded3);
     Input.writeFile("Level3Decode.txt", decoded3);
-*/
+
   }
 
   String subEncryption(String s, char[] sub, char[] sub2){
